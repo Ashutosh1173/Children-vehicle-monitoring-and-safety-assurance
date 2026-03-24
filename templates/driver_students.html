@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Students</title>
+</head>
+
+<body>
+
+<h1>Manage Students</h1>
+
+<h3>Add / Remove Student</h3>
+
+<input id="section" placeholder="Enter Section"><br><br>
+<input id="roll" placeholder="Enter Roll Number"><br><br>
+
+<button onclick="addStudent()">Add Student</button>
+<button onclick="removeStudent()">Remove Student</button>
+
+<p id="msg"></p>
+
+<hr>
+
+<h3>Your Students</h3>
+<button onclick="loadStudents()">Refresh List</button>
+
+<ul id="studentList"></ul>
+
+<br>
+<button onclick="goBack()">Back</button>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+async function addStudent(){
+    const section = document.getElementById("section").value;
+    const roll = parseInt(document.getElementById("roll").value);
+
+    const res = await fetch("http://127.0.0.1:8000/vehicle/add_students", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            section: section,
+            roll_number: roll
+        })
+    });
+
+    const data = await res.json();
+    document.getElementById("msg").innerText = data.detail || data.message;
+}
+
+async function removeStudent(){
+    const section = document.getElementById("section").value;
+    const roll = parseInt(document.getElementById("roll").value);
+
+    const res = await fetch("http://127.0.0.1:8000/vehicle/delete_students", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            section: section,
+            roll_number: roll
+        })
+    });
+
+    const data = await res.json();
+    document.getElementById("msg").innerText = data.detail || data.message;
+}
+
+async function loadStudents(){
+    const res = await fetch("http://127.0.0.1:8000/vehicle/get_all_students", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await res.json();
+
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    data.forEach(s => {
+        const li = document.createElement("li");
+        li.innerText = s.name + " | " + s.section + " | " + s.roll_number;
+        list.appendChild(li);
+    });
+}
+
+function goBack(){
+    window.location.href = "driver_dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

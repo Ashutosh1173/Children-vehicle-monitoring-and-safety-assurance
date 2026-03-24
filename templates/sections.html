@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sections</title>
+</head>
+
+<body>
+
+<h1>Select Section</h1>
+
+<input id="section" placeholder="Enter Section (e.g. A)"><br><br>
+
+<button onclick="goToStudents()">Enter</button>
+
+<br><br>
+<button onclick="logout()">Logout</button>
+
+<script>
+
+function goToStudents(){
+    const section = document.getElementById("section").value;
+
+    if(!section){
+        alert("Enter section");
+        return;
+    }
+
+    window.location.href = "students.html?section=" + section;
+}
+
+function logout(){
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+
+<body>
+
+<h1>Students</h1>
+
+<button onclick="loadStudents()">Load Students</button>
+
+<ul id="list"></ul>
+
+<hr>
+
+<h3>Student Details</h3>
+<pre id="details"></pre>
+
+<br>
+<button onclick="goBack()">Back</button>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+// get section from URL
+const params = new URLSearchParams(window.location.search);
+const section = params.get("section");
+
+
+async function loadStudents(){
+
+    const res = await fetch(`http://127.0.0.1:8000/teacher/section/${section}`, {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await res.json();
+
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    data.forEach(s => {
+        const li = document.createElement("li");
+        li.innerText = s.name + " (Roll: " + s.roll_number + ")";
+
+        li.onclick = () => loadDetails(s.roll_number);
+
+        list.appendChild(li);
+    });
+}
+
+
+async function loadDetails(roll){
+
+    const res = await fetch(
+        `http://127.0.0.1:8000/teacher/find_student/${section}/${roll}`,
+        {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        }
+    );
+
+    const data = await res.json();
+
+    document.getElementById("details").innerText =
+        JSON.stringify(data, null, 2);
+}
+
+
+function goBack(){
+    window.location.href = "sections.html";
+}
+
+</script>
+
+</body>
+</html>

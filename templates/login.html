@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+
+<body>
+
+<h1>Login</h1>
+
+<p id="roleText"></p>
+
+<input type="text" id="username" placeholder="Enter Username"><br><br>
+<input type="password" id="password" placeholder="Enter Password"><br><br>
+
+<button onclick="login()">Login</button>
+<br><br>
+<button id="signupBtn" onclick="goToSignup()" style="display:none;">
+    Driver Signup
+</button>
+<p id="msg"></p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const role = params.get("role");
+
+document.getElementById("roleText").innerText = "Role: " + role;
+
+async function login() {
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("http://127.0.0.1:8000/auth/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password,
+            role: role
+        })
+    });
+
+    const data = await res.json();
+
+    if(res.ok){
+        // store token
+        localStorage.setItem("token", data.access_token);
+        localStorage.setItem("role", role);
+
+        // redirect based on role
+        if(role === "driver"){
+            window.location.href = "driver_dashboard.html";
+        }
+        else if(role === "teacher"){
+            window.location.href = "sections.html";
+        }
+        else if(role === "admin"){
+            alert("Admin panel can be accessed via API for now");
+        }
+    }
+    else{
+        document.getElementById("msg").innerText = data.detail;
+    }
+}
+function goToSignup(){
+    window.location.href = "driver_signup.html";
+}
+if(role === "driver"){
+    document.getElementById("signupBtn").style.display = "inline";
+}
+</script>
+
+</body>
+</html>

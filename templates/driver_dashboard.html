@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Dashboard</title>
+</head>
+
+<body>
+
+<h1>Driver Dashboard</h1>
+
+<button onclick="goToStudents()">Manage Students</button>
+<br><br>
+
+<button onclick="goToProfile()">Edit Profile</button>
+<br><br>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+function goToStudents(){
+    window.location.href = "driver_students.html";
+}
+
+function goToProfile(){
+    window.location.href = "driver_profile.html";
+}
+
+function logout(){
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

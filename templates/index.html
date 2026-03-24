@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+
+<body>
+
+<h1>Children Vehicle Monitoring System</h1>
+
+<h3>Select Role:</h3>
+
+<button onclick="goToLogin('driver')">Driver</button>
+<br><br>
+
+<button onclick="goToLogin('teacher')">Teacher</button>
+<br><br>
+
+<button onclick="goToLogin('admin')">Admin</button>
+<br><br>
+
+<button onclick="goToHelp()">Help</button>
+
+<script>
+function goToLogin(role){
+    window.location.href = "login.html?role=" + role;
+}
+
+function goToHelp(){
+    window.location.href = "help.html";
+}
+</script>
+
+</body>
+</html>
